@@ -140,12 +140,12 @@ class plainText(basicFormat):
                 if not s["Content"]["More"] and s["Content"]["FolderOutline"] or\
                        s["Content"]["More"] and s["Content"]["FolderOutline"][l]:
 
-                    r += self.processText(item.outline(), settings)
+                    r += self.processOutline(item.outline(), settings)
 
                 if not s["Content"]["More"] and s["Content"]["FolderOutlineFull"] or\
                        s["Content"]["More"] and s["Content"]["FolderOutlineFull"][l]:
 
-                    r += self.processText(item.outlineFull(), settings)
+                    r += self.processOutlineFull(item.outlineFull(), settings)
 
             elif item.isText():
                 if not s["Content"]["More"] and s["Content"]["TextTitle"] or \
@@ -156,12 +156,12 @@ class plainText(basicFormat):
                 if not s["Content"]["More"] and s["Content"]["TextOutline"] or\
                        s["Content"]["More"] and s["Content"]["TextOutline"][l]:
 
-                    r += self.processText(item.outline(), settings)
+                    r += self.processOutline(item.outline(), settings)
 
                 if not s["Content"]["More"] and s["Content"]["TextOutlineFull"] or\
                        s["Content"]["More"] and s["Content"]["TextOutlineFull"][l]:
 
-                    r += self.processText(item.outlineFull(), settings)
+                    r += self.processOutlineFull(item.outlineFull(), settings)
 
                 if not s["Content"]["More"] and s["Content"]["TextText"] or \
                        s["Content"]["More"] and s["Content"]["TextText"][l]:
@@ -200,6 +200,13 @@ class plainText(basicFormat):
 
     def processTitle(self, text, level, settings):
         return text + "\n"
+
+    def processOutline(self, content, settings):
+        return content + "\n"
+
+    def processOutlineFull(self, content, settings):
+        content = self.processText(content, settings)
+        return content 
 
     def processText(self, content, settings):
         s = settings["Transform"]

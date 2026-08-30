@@ -48,6 +48,17 @@ class markdown(plainText):
             text
         )
 
+    def processOutline(self, content, settings):
+        return f"**{content}**\n\n"
+
+    def processOutlineFull(self, content, settings):
+        paras = content.split("\n")
+        
+        for p in paras: 
+            p = f"*{p}*"
+
+        return "\n".join(paras)
+
 
 class markdownSettings(exporterSettings):
     def __init__(self, _format, parent=None):
