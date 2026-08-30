@@ -89,10 +89,20 @@
           <property name="text">
            <string>Title</string>
           </property>
-         </column>
+        </column>
          <column>
           <property name="text">
            <string>Text</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>OL Short</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>OL Full</string>
           </property>
          </column>
         </widget>
