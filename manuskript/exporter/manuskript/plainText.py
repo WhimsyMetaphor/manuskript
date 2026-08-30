@@ -137,11 +137,31 @@ class plainText(basicFormat):
 
                     r += self.processTitle(item.title(), l, settings)
 
+                if not s["Content"]["More"] and s["Content"]["FolderOutline"] or\
+                       s["Content"]["More"] and s["Content"]["FolderOutline"][l]:
+
+                    r += self.processText(item.outline(), settings)
+
+                if not s["Content"]["More"] and s["Content"]["FolderOutlineFull"] or\
+                       s["Content"]["More"] and s["Content"]["FolderOutlineFull"][l]:
+
+                    r += self.processText(item.outlineFull(), settings)
+
             elif item.isText():
                 if not s["Content"]["More"] and s["Content"]["TextTitle"] or \
                        s["Content"]["More"] and s["Content"]["TextTitle"][l]:
 
                     r += self.processTitle(item.title(), l, settings)
+
+                if not s["Content"]["More"] and s["Content"]["TextOutline"] or\
+                       s["Content"]["More"] and s["Content"]["TextOutline"][l]:
+
+                    r += self.processText(item.outline(), settings)
+
+                if not s["Content"]["More"] and s["Content"]["TextOutlineFull"] or\
+                       s["Content"]["More"] and s["Content"]["TextOutlineFull"][l]:
+
+                    r += self.processText(item.outlineFull(), settings)
 
                 if not s["Content"]["More"] and s["Content"]["TextText"] or \
                        s["Content"]["More"] and s["Content"]["TextText"][l]:

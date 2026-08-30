@@ -60,6 +60,12 @@ class outlineItem(abstractItem, searchableItem):
     def text(self):
         return self.data(self.enum.text)
 
+    def outline(self):
+        return self.data(self.enum.summarySentence)
+
+    def outlineFull(self):
+        return self.data(self.enum.summaryFull)
+
     def compile(self):
         if self._data.get(self.enum.compile, 1) in ["0", 0]:
             return False
