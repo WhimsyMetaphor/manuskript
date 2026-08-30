@@ -157,6 +157,11 @@ class exporterSettings(QWidget, Ui_exporterSettings):
             self.tblContent.item(1, 1).setCheckState(Qt.Checked if s["TextTitle"] else Qt.Unchecked)
             self.tblContent.item(1, 2).setCheckState(Qt.Checked if s["TextText"] else Qt.Unchecked)
 
+            self.tblContent.item(0, 3).setCheckState(Qt.Checked if s["FolderOutline"] else Qt.Unchecked)
+            self.tblContent.item(0, 4).setCheckState(Qt.Checked if s["FolderOutlineFull"] else Qt.Unchecked)
+            self.tblContent.item(1, 3).setCheckState(Qt.Checked if s["TextOutline"] else Qt.Unchecked)
+            self.tblContent.item(1, 4).setCheckState(Qt.Checked if s["TextOutlineFull"] else Qt.Unchecked)
+
         else:
             nLevel = len(s["FolderTitle"])
             for i in range(nLevel):
@@ -231,15 +236,31 @@ class exporterSettings(QWidget, Ui_exporterSettings):
             s["TextTitle"] = self.tblContent.item(1, 1).checkState() == Qt.Checked
             s["TextText"] = self.tblContent.item(1, 2).checkState() == Qt.Checked
 
+            s["FolderOutline"] = self.tblContent.item(0, 3).checkState() == Qt.Checked
+            s["FolderOutlineFull"] = self.tblContent.item(0, 4).checkState() == Qt.Checked
+            s["TextOutline"] = self.tblContent.item(1, 3).checkState() == Qt.Checked
+            s["TextOutlineFull"] = self.tblContent.item(1, 4).checkState() == Qt.Checked
+
         else:
             s["FolderTitle"] = []
             s["TextTitle"] = []
             s["TextText"] = []
+
+            s["FolderOutline"] = []
+            s["FolderOutlineFull"] = []
+            s["TextOutline"] = []
+            s["TextOutlineFull"] = []
+
             nLevel = int((self.tblContent.rowCount() - 2) / 2)
             for row in range(nLevel):
                 s["FolderTitle"].append(self.tblContent.item(2 + row, 1).checkState() == Qt.Checked)
                 s["TextTitle"].append(self.tblContent.item(2 + row + nLevel, 1).checkState() == Qt.Checked)
                 s["TextText"].append(self.tblContent.item(2 + row + nLevel, 2).checkState() == Qt.Checked)
+
+                s["FolderOutline"].append(self.tblContent.item(2 + row, 3).checkState() == Qt.Checked)
+                s["FolderOutlineFull"].append(self.tblContent.item(2 + row, 4).checkState() == Qt.Checked)
+                s["TextOutline"].append(self.tblContent.item(2 + row + nLevel, 3).checkState() == Qt.Checked)
+                s["TextOutlineFull"].append(self.tblContent.item(2 + row + nLevel, 4).checkState() == Qt.Checked)
 
         s["IgnoreCompile"] = self.chkContentIgnoreCompile.isChecked()
         s["Parent"] = self.chkContentParent.isChecked()
@@ -321,6 +342,9 @@ class exporterSettings(QWidget, Ui_exporterSettings):
             self.tableWidgetAddRow(self.tblContent, [
                 self.tableWidgetMakeItem(text, "folder"),
                 self.tableWidgetMakeItem("", "", True, True),
+                None,
+                self.tableWidgetMakeItem("", "", True, False),
+                self.tableWidgetMakeItem("", "", True, False),
             ])
 
         def addTextRow(text=self.tr("Text")):
@@ -328,6 +352,8 @@ class exporterSettings(QWidget, Ui_exporterSettings):
                 self.tableWidgetMakeItem(text, "text-x-generic"),
                 self.tableWidgetMakeItem("", "", True, False),
                 self.tableWidgetMakeItem("", "", True, True),
+                self.tableWidgetMakeItem("", "", True, False),
+                self.tableWidgetMakeItem("", "", True, False),
             ])
 
         self.tblContent.setRowCount(0)
